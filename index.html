@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e2">
+  <meta name="description" content="เรียนรู้ Infinitive ภาษาอังกฤษแบบเข้าใจง่าย พร้อมคำอธิบายภาษาไทย ตัวอย่าง และแบบฝึกหัด">
+  <title>ห้องเรียน Infinitive | เรียนอังกฤษเข้าใจง่าย</title>
+  <style>
+    :root {
+      --navy: #172a40;
+      --navy-soft: #31455b;
+      --red: #bd3445;
+      --red-pale: #f7e5e3;
+      --gold: #d29e4a;
+      --cream: #f7f0e2;
+      --paper: #fffdf7;
+      --ink: #263445;
+      --muted: #687381;
+      --line: #e8dfd0;
+      --green: #567d64;
+      --shadow: 0 18px 48px rgba(36, 44, 54, .1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(189, 52, 69, .08) .8px, transparent .8px);
+      background-size: 19px 19px;
+      font-family: "Noto Sans Thai", Tahoma, "Leelawadee UI", sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+
+    .topline { height: 7px; background: linear-gradient(90deg, var(--red) 0 20%, var(--paper) 20% 40%, var(--navy) 40% 60%, var(--paper) 60% 80%, var(--red) 80%); }
+    .header { padding: 17px 0; border-bottom: 1px solid rgba(23, 42, 64, .1); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 850; line-height: 1.18; }
+    .brand-mark { display: grid; width: 43px; height: 43px; place-items: center; border: 2px solid var(--gold); border-radius: 50%; background: var(--navy); color: #fff8e9; font-family: Georgia, serif; font-size: 1.3rem; font-style: italic; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: .68rem; font-weight: 550; }
+    .links { display: flex; align-items: center; gap: 26px; color: var(--navy-soft); font-size: .89rem; font-weight: 700; }
+    .links a:hover { color: var(--red); }
+    .nav-button { padding: 9px 17px; border-radius: 6px; background: var(--red); color: white; }
+    .menu { display: none; border: 0; background: none; color: var(--navy); font-size: 1.6rem; }
+
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 62px; padding: 67px 0 76px; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--red); font-size: .83rem; font-weight: 800; letter-spacing: .03em; }
+    .kicker::before { width: 27px; height: 2px; background: var(--gold); content: ""; }
+    h1 { margin: 17px 0 13px; color: var(--navy); font-size: clamp(2.8rem, 6vw, 4.65rem); line-height: 1.12; letter-spacing: -.055em; }
+    h1 span { display: block; color: var(--red); font-family: Georgia, "Noto Serif Thai", serif; font-size: .71em; font-weight: 500; letter-spacing: -.025em; }
+    .hero-en { margin: 0 0 13px; color: var(--navy-soft); font-family: Georgia, serif; font-size: 1.2rem; font-style: italic; }
+    .hero-copy { max-width: 520px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 25px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 0 19px; border: 0; border-radius: 6px; background: var(--red); color: white; font-weight: 750; cursor: pointer; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: #9e2737; }
+    .quiet-link { color: var(--navy); font-size: .9rem; font-weight: 750; }
+    .promise { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--muted); font-size: .82rem; }
+    .promise-mark { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--red); font-size: .8rem; }
+
+    .lesson-board { position: relative; padding: 16px; border: 1px solid #d5c7ac; border-radius: 18px; background: #e8dbc4; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .board-inner { min-height: 350px; padding: 25px; border: 1px solid rgba(210, 158, 74, .6); border-radius: 11px; background: var(--paper); }
+    .board-heading { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .75rem; font-weight: 750; }
+    .lesson-index { padding: 4px 10px; border-radius: 3px; background: var(--navy); color: white; letter-spacing: .08em; }
+    .board-title { margin: 26px 0 3px; color: var(--navy); font-size: 1.37rem; font-weight: 850; }
+    .board-subtitle { margin: 0 0 20px; color: var(--muted); font-family: Georgia, serif; font-size: .92rem; font-style: italic; }
+    .formula { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 20px; padding: 14px; border: 1px dashed var(--gold); border-radius: 8px; background: #fff8e9; color: var(--navy); font-size: 1.35rem; font-weight: 850; }
+    .formula .plus { color: var(--red); font-size: 1rem; }
+    .board-example { margin: 0; padding: 14px 15px; border-left: 4px solid var(--red); background: #f8f2e8; color: var(--navy); font-size: 1rem; font-weight: 750; }
+    .board-translation { margin: 5px 0 0; color: var(--muted); font-size: .86rem; }
+    .word-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+    .word-tags span { padding: 4px 10px; border-radius: 99px; background: #e8efe7; color: #496d53; font-size: .75rem; font-weight: 700; }
+    .board-ribbon { position: absolute; top: -13px; right: 32px; width: 34px; height: 67px; background: var(--red); clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%); }
+
+    .learning-path { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 16px; padding: 21px 24px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,253,247,.8); }
+    .path-step { display: flex; align-items: center; gap: 11px; }
+    .step-number { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-size: .78rem; font-weight: 800; }
+    .path-step strong { display: block; color: var(--navy); font-size: .85rem; }
+    .path-step small { display: block; color: var(--muted); font-size: .73rem; }
+    .path-arrow { color: var(--gold); font-size: 1.2rem; }
+
+    .section { padding: 82px 0 80px; }
+    .section-heading { max-width: 680px; margin: 0 auto 35px; text-align: center; }
+    .section-heading h2 { margin: 8px 0; color: var(--navy); font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.24; letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .section-heading .english { display: block; color: var(--red); font-family: Georgia, serif; font-size: 1rem; font-style: italic; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { position: relative; min-height: 260px; padding: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+    .card::after { position: absolute; right: -24px; bottom: -38px; width: 105px; height: 105px; border: 1px solid rgba(210,158,74,.34); border-radius: 50%; content: ""; }
+    .card-number { color: var(--gold); font-family: Georgia, serif; font-size: 1.35rem; font-style: italic; }
+    .card h3 { margin: 7px 0 2px; color: var(--navy); font-size: 1.06rem; }
+    .card .en-heading { color: var(--red); font-family: Georgia, serif; font-size: .85rem; font-style: italic; }
+    .card p { margin: 12px 0; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .example { position: relative; z-index: 1; display: block; padding: 10px 12px; border-radius: 5px; background: #f7f0e2; color: var(--navy); font-size: .84rem; }
+    .example strong { color: var(--red); }
+    .translation { display: block; margin-top: 3px; color: var(--muted); font-size: .77rem; }
+
+    .phrase-band { padding: 45px 0; background: var(--navy); color: white; }
+    .phrase-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: 35px; }
+    .phrase-intro .kicker { color: #f0c877; }
+    .phrase-intro h2 { margin: 8px 0; font-size: 1.7rem; line-height: 1.35; }
+    .phrase-intro p { margin: 0; color: #cbd4dc; font-size: .87rem; }
+    .phrase-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .phrase { padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; background: rgba(255,255,255,.06); }
+    .phrase strong { display: block; color: #f0c877; font-family: Georgia, serif; font-size: 1rem; }
+    .phrase span { color: #d9e0e5; font-size: .78rem; }
+
+    .practice { padding: 82px 0; }
+    .practice-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: 45px; }
+    .practice-intro h2 { margin: 8px 0; color: var(--navy); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.24; letter-spacing: -.045em; }
+    .practice-intro p { color: var(--muted); }
+    .teacher-tip { margin-top: 22px; padding: 14px; border-left: 3px solid var(--gold); background: rgba(255,253,247,.78); color: var(--muted); font-size: .84rem; }
+    .teacher-tip strong { color: var(--navy); }
+    .quiz { padding: 26px; border: 1px solid #ddd2bf; border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+    .quiz-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .8rem; font-weight: 750; }
+    .progress { height: 7px; margin: 12px 0 19px; overflow: hidden; border-radius: 99px; background: #eee8dc; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--red); transition: width .25s ease; }
+    .question { margin: 0 0 4px; color: var(--navy); font-size: 1.15rem; }
+    .question-en { margin: 0 0 17px; color: var(--muted); font-family: Georgia, serif; font-size: .95rem; font-style: italic; }
+    .answers { display: grid; gap: 9px; }
+    .answer { width: 100%; padding: 10px 13px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--navy); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+    .answer:hover:not(:disabled), .answer[aria-pressed="true"] { border-color: var(--navy); background: #f3f5f7; }
+    .answer:disabled { cursor: default; }
+    .answer.correct { border-color: #6a9a70; background: #edf5eb; }
+    .answer.incorrect { border-color: #c76868; background: #fbebea; }
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; }
+    .feedback { min-height: 27px; margin: 0; color: var(--muted); font-size: .83rem; font-weight: 650; }
+    .quiz-next { min-height: 41px; flex: 0 0 auto; padding: 0 15px; font-size: .84rem; }
+    .quiz-next:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .footer { padding: 24px 0; border-top: 1px solid rgba(23,42,64,.12); color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    .footer strong { color: var(--navy); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 55px; }
+      .lesson-board { width: min(100%, 520px); margin-inline: auto; }
+      .learning-path { grid-template-columns: 1fr; gap: 12px; }
+      .path-arrow { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .phrase-layout, .practice-layout { grid-template-columns: 1fr; gap: 24px; }
+      .section, .practice { padding: 60px 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 500px); }
+      .links { display: none; position: absolute; z-index: 5; top: 63px; right: 16px; left: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); box-shadow: var(--shadow); }
+      .links.open { display: grid; gap: 13px; }
+      .menu { display: block; }
+      h1 { font-size: clamp(2.65rem, 12vw, 3.8rem); }
+      .board-inner { min-height: 0; padding: 20px; }
+      .phrase-list { grid-template-columns: 1fr; }
+      .quiz { padding: 19px; }
+      .quiz-footer { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="กลับหน้าหลัก ห้องเรียน Infinitive">
+        <span class="brand-mark" aria-hidden="true">to</span>
+        <span>ห้องเรียน Infinitive<small>เรียนอังกฤษทีละก้าว</small></span>
+      </a>
+      <button class="menu" id="menu-button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav class="links" id="nav-links" aria-label="เมนูหลัก">
+        <a href="#learn">บทเรียน</a>
+        <a href="#phrases">ตัวอย่าง</a>
+        <a href="#practice">แบบฝึกหัด</a>
+        <a class="nav-button" href="#practice">เริ่มเรียน →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="kicker">ภาษาอังกฤษเข้าใจง่าย สำหรับทุกคน</span>
+        <h1>เรียนรู้ Infinitive<span>เริ่มจากคำว่า “to”</span></h1>
+        <p class="hero-en">Small words. Big possibilities.</p>
+        <p class="hero-copy">Infinitive คือรูปกริยาพื้นฐานที่เจอบ่อยมากในภาษาอังกฤษ มาเรียนรู้วิธีใช้ พร้อมคำอธิบายภาษาไทยและตัวอย่างใกล้ตัวกันนะ</p>
+        <div class="hero-actions">
+          <a class="button" href="#learn">เริ่มบทเรียน <span aria-hidden="true">→</span></a>
+          <a class="quiet-link" href="#practice">หรือไปทำแบบฝึกหัด ↓</a>
+        </div>
+        <div class="promise"><span class="promise-mark" aria-hidden="true">✓</span><span>เรียนสั้น ๆ เข้าใจได้ ไม่ต้องท่องจำยาก</span></div>
+      </div>
+      <div class="lesson-board" aria-label="ตัวอย่างบทเรียน Infinitive">
+        <span class="board-ribbon" aria-hidden="true"></span>
+        <div class="board-inner">
+          <div class="board-heading"><span>โน้ตสรุปบทเรียน · LESSON NOTE</span><span class="lesson-index">01</span></div>
+          <h2 class="board-title">Infinitive คืออะไร?</h2>
+          <p class="board-subtitle">What is an infinitive?</p>
+          <div class="formula"><span>to</span><span class="plus">+</span><span>กริยาช่อง 1</span></div>
+          <p class="board-example">I want <strong>to learn</strong> English.</p>
+          <p class="board-translation">ฉันอยากเรียนภาษาอังกฤษ</p>
+          <div class="word-tags"><span>to read · อ่าน</span><span>to play · เล่น</span><span>to travel · เดินทาง</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap learning-path" aria-label="เส้นทางการเรียน">
+      <div class="path-step"><span class="step-number">1</span><span><strong>รู้จักรูปแบบ</strong><small>to + กริยาช่อง 1</small></span></div>
+      <span class="path-arrow" aria-hidden="true">→</span>
+      <div class="path-step"><span class="step-number">2</span><span><strong>ดูตัวอย่าง</strong><small>เรียนรู้จากประโยคจริง</small></span></div>
+      <span class="path-arrow" aria-hidden="true">→</span>
+      <div class="path-step"><span class="step-number">3</span><span><strong>ลองทำแบบฝึกหัด</strong><small>ฝึกใช้ให้คล่องขึ้น</small></span></div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">บทเรียนที่ 1 · THE BASICS</span>
+          <h2>ใช้ Infinitive ตอนไหนได้บ้าง?</h2>
+          <span class="english">Three useful ways to use infinitives</span>
+          <p>จำหลักง่าย ๆ: Infinitive มักมี <strong>to + กริยาช่อง 1</strong> เช่น to eat, to go, to study</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>ตามหลังกริยาบางคำ</h3>
+            <span class="en-heading">After some verbs</span>
+            <p>คำอย่าง want (อยาก), need (จำเป็น) และ hope (หวัง) มักตามด้วย to + กริยา</p>
+            <span class="example">I want <strong>to eat</strong> noodles.<span class="translation">ฉันอยากกินก๋วยเตี๋ยว</span></span>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>บอกจุดประสงค์</h3>
+            <span class="en-heading">To explain why</span>
+            <p>ใช้ to + กริยา เพื่อบอกว่าเราทำสิ่งนั้นไปทำไม หรือมีจุดประสงค์อะไร</p>
+            <span class="example">He studies <strong>to pass</strong> the exam.<span class="translation">เขาอ่านหนังสือเพื่อสอบให้ผ่าน</span></span>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>ตามหลังคำคุณศัพท์</h3>
+            <span class="en-heading">After adjectives</span>
+            <p>วาง Infinitive หลังคำบอกความรู้สึกหรือคำคุณศัพท์ เช่น happy, ready, important</p>
+            <span class="example">I'm happy <strong>to help</strong> you.<span class="translation">ฉันยินดีที่จะช่วยคุณ</span></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="phrase-band" id="phrases">
+      <div class="wrap phrase-layout">
+        <div class="phrase-intro">
+          <span class="kicker">คำศัพท์ใกล้ตัว</span>
+          <h2>เติม “to” แล้วเริ่มเล่าเรื่องได้เลย</h2>
+          <p>ลองอ่านออกเสียง แล้วนึกถึงสิ่งที่เราอยากทำ</p>
+        </div>
+        <div class="phrase-list">
+          <div class="phrase"><strong>to cook</strong><span>ทำอาหาร · I want to cook.</span></div>
+          <div class="phrase"><strong>to dance</strong><span>เต้น · She likes to dance.</span></div>
+          <div class="phrase"><strong>to draw</strong><span>วาดรูป · He wants to draw.</span></div>
+          <div class="phrase"><strong>to explore</strong><span>ออกสำรวจ · We hope to explore.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice" id="practice">
+      <div class="wrap practice-layout">
+        <div class="practice-intro">
+          <span class="kicker">มาลองทำกัน · YOUR TURN</span>
+          <h2>พร้อมลองใช้แล้วหรือยัง?</h2>
+          <p>เลือกคำตอบที่เติมประโยคได้ถูกต้อง มีทั้งหมด 3 ข้อ ทำผิดได้ไม่เป็นไร เพราะเรากำลังเรียนรู้กันอยู่</p>
+          <div class="teacher-tip"><strong>เกร็ดจำง่าย:</strong> หลัง want ให้ใช้ to + กริยา เช่น want to read, want to go</div>
+        </div>
+        <div class="quiz" aria-labelledby="question">
+          <div class="quiz-meta"><span id="question-count">ข้อ 1 จาก 3</span><span id="score">คะแนน 0</span></div>
+          <div class="progress" role="progressbar" aria-label="ความคืบหน้าแบบฝึกหัด" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div class="progress-fill"></div></div>
+          <h3 class="question" id="question">ฉันอยาก ___ ภาษาอังกฤษ</h3>
+          <p class="question-en" id="question-en">I want ___ English.</p>
+          <div class="answers" id="answers"></div>
+          <div class="quiz-footer">
+            <p class="feedback" id="feedback" aria-live="polite">เลือกคำตอบที่คิดว่าถูกได้เลย</p>
+            <button class="button quiz-next" id="next-button" disabled>ตรวจคำตอบ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><span><strong>ห้องเรียน Infinitive</strong> · เรียนรู้ภาษาอังกฤษได้ทุกวัน</span><span>ค่อย ๆ เรียน ค่อย ๆ เก่งขึ้นนะ</span></div>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        prompt: "ฉันอยาก ___ ภาษาอังกฤษ",
+        english: "I want ___ English.",
+        choices: ["learn", "to learn", "learning"],
+        answer: 1,
+        note: "ถูกต้อง! หลัง wants ใช้ to + กริยา: wants to learn"
+      },
+      {
+        prompt: "พวกเราไปตลาด ___ ผลไม้",
+        english: "We went to the market ___ fruit.",
+        choices: ["to buy", "buying", "buys"],
+        answer: 0,
+        note: "เก่งมาก! to buy บอกจุดประสงค์ว่าไปตลาดเพื่อซื้อผลไม้"
+      },
+      {
+        prompt: "ฉันดีใจที่ได้ ___ คุณ",
+        english: "I'm happy ___ you.",
+        choices: ["meet", "meeting", "to meet"],
+        answer: 2,
+        note: "ใช่เลย! หลังคำคุณศัพท์ happy ใช้ to meet"
+      }
+    ];
+
+    let questionIndex = 0;
+    let selectedIndex = null;
+    let score = 0;
+    let answered = false;
+    let finished = false;
+
+    const questionElement = document.querySelector("#question");
+    const englishElement = document.querySelector("#question-en");
+    const answersElement = document.querySelector("#answers");
+    const feedbackElement = document.querySelector("#feedback");
+    const nextButton = document.querySelector("#next-button");
+    const questionCount = document.querySelector("#question-count");
+    const scoreElement = document.querySelector("#score");
+    const progress = document.querySelector(".progress");
+    const progressFill = document.querySelector(".progress-fill");
+
+    function renderQuestion() {
+      const current = questions[questionIndex];
+      selectedIndex = null;
+      answered = false;
+      questionElement.textContent = current.prompt;
+      englishElement.textContent = current.english;
+      questionCount.textContent = `ข้อ ${questionIndex + 1} จาก ${questions.length}`;
+      feedbackElement.textContent = "เลือกคำตอบที่คิดว่าถูกได้เลย";
+      nextButton.textContent = "ตรวจคำตอบ";
+      nextButton.disabled = true;
+      progress.setAttribute("aria-valuenow", questionIndex);
+      progressFill.style.width = `${(questionIndex / questions.length) * 100}%`;
+      answersElement.replaceChildren();
+
+      current.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = choice;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          if (answered) return;
+          selectedIndex = index;
+          answersElement.querySelectorAll(".answer").forEach((answer) => answer.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          nextButton.disabled = false;
+        });
+        answersElement.append(button);
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (finished) {
+        questionIndex = 0;
+        score = 0;
+        finished = false;
+        scoreElement.textContent = "คะแนน 0";
+        renderQuestion();
+        return;
+      }
+
+      if (!answered) {
+        if (selectedIndex === null) return;
+        answered = true;
+        const current = questions[questionIndex];
+        const buttons = answersElement.querySelectorAll(".answer");
+        buttons.forEach((button, index) => {
+          button.disabled = true;
+          if (index === current.answer) button.classList.add("correct");
+          else if (index === selectedIndex) button.classList.add("incorrect");
+        });
+        if (selectedIndex === current.answer) {
+          score += 1;
+          feedbackElement.textContent = current.note;
+        } else {
+          feedbackElement.textContent = `ยังไม่ใช่นะ คำตอบคือ “${current.choices[current.answer]}” · ${current.note}`;
+        }
+        scoreElement.textContent = `คะแนน ${score}`;
+        nextButton.textContent = questionIndex === questions.length - 1 ? "ดูผลคะแนน" : "ข้อต่อไป";
+        progress.setAttribute("aria-valuenow", questionIndex + 1);
+        progressFill.style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
+        return;
+      }
+
+      if (questionIndex < questions.length - 1) {
+        questionIndex += 1;
+        renderQuestion();
+      } else {
+        finished = true;
+        questionElement.textContent = `ทำได้ ${score} จาก ${questions.length} คะแนน!`;
+        englishElement.textContent = score === questions.length ? "Excellent work!" : "Keep learning — you're doing great!";
+        answersElement.replaceChildren();
+        feedbackElement.textContent = score === questions.length
+          ? "ยอดเยี่ยมมาก เข้าใจการใช้ Infinitive แล้ว!"
+          : "ทบทวนตัวอย่างอีกนิด แล้วลองทำใหม่ได้เลย";
+        nextButton.textContent = "ลองทำอีกครั้ง";
+        nextButton.disabled = false;
+      }
+    });
+
+    document.querySelector("#menu-button").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const nav = document.querySelector("#nav-links");
+      const isOpen = nav.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
+      button.textContent = isOpen ? "×" : "☰";
+    });
+
+    document.querySelectorAll("#nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelector("#nav-links").classList.remove("open");
+        document.querySelector("#menu-button").setAttribute("aria-expanded", "false");
+        document.querySelector("#menu-button").setAttribute("aria-label", "เปิดเมนู");
+        document.querySelector("#menu-button").textContent = "☰";
+      });
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
